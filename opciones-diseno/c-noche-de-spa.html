@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opción C · Noche de Spa — Alight Spa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="switch.css">
+<style>
+  :root{
+    --bg:#0D1B29; --bg-2:#13293C; --card:#132B40;
+    --ink:#F2E9DC; --ink-soft:#B9AD98;
+    --copper:#D3A078; --copper-soft:rgba(211,160,120,.25);
+    --steel:#22405C; --stone:#C4B49E;
+    --line:rgba(211,160,120,.22); --shadow:0 20px 50px rgba(0,0,0,.45);
+    --serif:'Marcellus',Georgia,serif; --sans:'Figtree','Segoe UI',sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:300;line-height:1.7}
+  img{max-width:100%;height:auto;display:block}
+  h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.2;text-wrap:balance;margin:0 0 .45em;color:#FBF5EC}
+  h1{font-size:clamp(2.4rem,5.6vw,3.9rem)}
+  h2{font-size:clamp(1.8rem,3.6vw,2.5rem)}
+  p{max-width:58ch;color:var(--ink-soft)}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 26px}
+  .kicker{text-transform:uppercase;letter-spacing:.32em;font-size:.68rem;color:var(--copper);display:block;margin-bottom:16px}
+  a.btn,button.btn{display:inline-block;background:var(--copper);color:#12202E;text-decoration:none;font-family:var(--sans);font-size:.85rem;font-weight:600;letter-spacing:.06em;padding:14px 32px;border:0;border-radius:2px;cursor:pointer}
+  a.btn.ghost{background:transparent;color:var(--ink);border:1px solid rgba(242,233,220,.4)}
+
+  header.top{padding:24px 0;border-bottom:1px solid var(--line)}
+  header.top .bar{display:flex;align-items:center;gap:28px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);margin-right:auto}
+  .brand img{width:42px;border-radius:50%;box-shadow:0 0 0 1px var(--line)}
+  .brand b{font-family:var(--serif);color:#FBF5EC;font-size:1.15rem;letter-spacing:.36em;text-transform:uppercase}
+  nav{display:flex;gap:26px}
+  nav a{color:var(--ink-soft);text-decoration:none;font-size:.78rem;text-transform:uppercase;letter-spacing:.14em}
+  nav a:hover{color:var(--copper)}
+  @media (max-width:840px){nav{display:none}}
+
+  .hero{position:relative;text-align:center;padding:76px 0 70px;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 25%, var(--copper-soft), transparent 62%);pointer-events:none}
+  .hero .badge{position:relative;width:190px;height:190px;margin:0 auto 30px}
+  .hero .badge::before{content:"";position:absolute;inset:-22px;border-radius:50%;background:radial-gradient(circle, rgba(211,160,120,.35), transparent 68%);filter:blur(6px)}
+  .hero .badge img{position:relative;width:100%;filter:drop-shadow(0 10px 26px rgba(0,0,0,.5))}
+  .hero .lede{max-width:46ch;margin:22px auto 0;font-size:1.08rem}
+  .hero .actions{display:flex;gap:14px;justify-content:center;margin-top:32px;flex-wrap:wrap}
+
+  .trust{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .trust .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:16px 0;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+  .trust b{color:var(--copper)}
+
+  section.block{padding:84px 0}
+  section.block.tint{background:var(--bg-2)}
+  .center{text-align:center}
+  .center p{margin-left:auto;margin-right:auto}
+
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;margin-top:46px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:2px;padding:30px 26px}
+  .card h3{color:#FBF5EC}
+  .card .from{font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:var(--copper)}
+  .card p{font-size:.92rem;margin:8px 0 0}
+
+  .photo{position:relative;border-radius:2px;overflow:hidden}
+  .photo img{filter:grayscale(35%) brightness(.72) contrast(1.08) sepia(.15);transition:filter .25s}
+  .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg, transparent 55%, rgba(13,27,41,.85));pointer-events:none}
+  .photo:hover img{filter:grayscale(10%) brightness(.85) contrast(1.05) sepia(.1)}
+
+  .gallery{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:46px}
+  .gallery .photo{aspect-ratio:1}
+  .gallery .photo img{width:100%;height:100%;object-fit:cover}
+  .gallery a:nth-child(1){grid-column:span 2;grid-row:span 2}
+  @media (max-width:760px){.gallery{grid-template-columns:repeat(3,1fr)}.gallery a:nth-child(1){grid-column:span 3;grid-row:auto;aspect-ratio:2/1}.gallery a:nth-child(1) .photo{aspect-ratio:2/1}}
+
+  .band{text-align:center}
+  .band .wrap{border:1px solid var(--line);border-radius:2px;padding:70px 30px;background:radial-gradient(ellipse at 50% 0%, rgba(211,160,120,.08), transparent 70%)}
+  .band p{margin:0 auto 26px}
+
+  footer{padding:60px 0 34px;text-align:center;border-top:1px solid var(--line)}
+  footer .brandline{font-family:var(--serif);font-size:1.3rem;letter-spacing:.3em;text-transform:uppercase;color:#FBF5EC}
+  footer p{margin:10px auto 0;font-size:.86rem;max-width:44ch}
+</style>
+</head>
+<body>
+
+<div class="opt-switch">
+  <a href="index.html">↩ Opciones</a>
+  <a href="a-cobre-marino.html">A · Cobre y Marino</a>
+  <a href="b-santuario.html">B · Santuario</a>
+  <a href="c-noche-de-spa.html" class="current">C · Noche de Spa</a>
+</div>
+
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="#">
+      <img src="../img/marca/mark-classic.png" alt="Alight Spa">
+      <b>Alight</b>
+    </a>
+    <nav>
+      <a href="#">Servicios</a>
+      <a href="#">Tienda</a>
+      <a href="#">Nosotros</a>
+      <a href="#">Contacto</a>
+    </nav>
+    <a class="btn" href="#">Reservar</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="badge"><img src="../img/marca/mark-badge.png" alt="Alight Spa Wellness Center"></div>
+    <span class="kicker">Spa Wellness Center</span>
+    <h1>El arte de encender la calma</h1>
+    <p class="lede">Rituales faciales y corporales a la luz tenue, con especialistas certificadas. Solo con cita previa, martes a sábado.</p>
+    <div class="actions">
+      <a class="btn" href="#">Reservar experiencia</a>
+      <a class="btn ghost" href="#">Ver servicios</a>
+    </div>
+  </div>
+</section>
+
+<div class="trust">
+  <div class="wrap"><span><b>★ 5.0</b> · 86 reseñas</span><span>Especialistas <b>certificadas</b></span><span><b>Dermalogica</b> profesional</span><span><b>Mar–Sáb</b> en Kensington</span></div>
+</div>
+
+<section class="block">
+  <div class="wrap center">
+    <span class="kicker">Qué hacemos</span>
+    <h2>Tratamientos a media luz</h2>
+    <div class="cards">
+      <div class="card"><h3>Faciales</h3><span class="from">desde $60</span><p>Del brillo exprés al LED y peelings profesionales.</p></div>
+      <div class="card"><h3>Masajes</h3><span class="from">desde $40</span><p>Sueco, tejido profundo, drenaje linfático.</p></div>
+      <div class="card"><h3>Depilación</h3><span class="from">desde $15</span><p>De cejas a brasileña, rápida y cuidadosa.</p></div>
+      <div class="card"><h3>Corporales</h3><span class="from">desde $30</span><p>Envolturas, exfoliaciones y sauna infrarroja.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block tint">
+  <div class="wrap center">
+    <span class="kicker">El espacio</span>
+    <h2>Un santuario después del atardecer</h2>
+    <div class="gallery">
+      <a href="#" class="photo"><img src="../img/spa/foto-05.avif" alt=""></a>
+      <a href="#" class="photo"><img src="../img/spa/foto-08.avif" alt=""></a>
+      <a href="#" class="photo"><img src="../img/spa/foto-13.avif" alt=""></a>
+      <a href="#" class="photo"><img src="../img/spa/foto-17.avif" alt=""></a>
+      <a href="#" class="photo"><img src="../img/spa/foto-21.avif" alt=""></a>
+      <a href="#" class="photo"><img src="../img/spa/foto-24.avif" alt=""></a>
+    </div>
+  </div>
+</section>
+
+<section class="block band">
+  <div class="wrap">
+    <h2>Reserva tu momento</h2>
+    <p>Reserva online o llámanos al (240) 406-9033. Encontramos tu horario.</p>
+    <a class="btn" href="#">Reservar experiencia</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="brandline">Alight Spa</div>
+    <p>Especialistas certificadas en cuidado facial, corporal y de uñas en Kensington, Maryland.</p>
+  </div>
+</footer>
+
+</body>
+</html>
